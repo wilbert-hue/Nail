@@ -77,15 +77,19 @@ export function createMockData(): ComparisonData {
           hierarchy: {}
         },
         'By Sales Channel': {
-          type: 'flat',
+          type: 'hierarchical',
           items: [
-            'Direct-to-Professional (brand distributor model)',
-            'Indirect Professional Beauty Wholesale',
-            'Online B2B Platforms',
-            'Online B2C / DTC (Amazon, brand websites)',
-            'Offline Retail Stores'
+            'B2B (Direct-to-Professional Salon)',
+            'Offline Distributors',
+            'B2B - Online Market Places',
+            'B2C (DIY)',
+            'Offline Distributor/Retailers',
+            'Online D2C Channels (Online Market Places)'
           ],
-          hierarchy: {}
+          hierarchy: {
+            'B2B (Direct-to-Professional Salon)': ['Offline Distributors', 'B2B - Online Market Places'],
+            'B2C (DIY)': ['Offline Distributor/Retailers', 'Online D2C Channels (Online Market Places)']
+          }
         },
         'By Application': {
           type: 'flat',

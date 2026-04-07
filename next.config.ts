@@ -8,6 +8,14 @@ const nextConfig: NextConfig = {
   },
   output: 'standalone',
   serverExternalPackages: ['fs', 'path'],
+  turbopack: {},
+  // Add this — prevents issues with binary modules in Cloud Functions
+  webpack: (config, { isServer }) => {
+    if (isServer) {
+      config.externals = [...(config.externals || []), 'archiver'];
+    }
+    return config;
+  },
 };
 
 export default nextConfig;
